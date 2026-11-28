@@ -4,3 +4,5 @@ gspread
 oauth2client
 plotly
 gspread-dataframe
+google-auth
+openpyxl
