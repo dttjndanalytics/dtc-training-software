@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -23,11 +24,13 @@ SCOPES = [
 @st.cache_resource
 def get_gspread_client():
     """Initializes and returns authenticated gspread client using Streamlit secrets."""
+    if "gcp_service_account" not in st.secrets:
+        return None
     try:
         creds_dict = dict(st.secrets["gcp_service_account"])
         creds = Credentials.from_service_account_info(creds_dict, scopes=SCOPES)
         return gspread.authorize(creds)
-    except Exception as e:
+    except Exception:
         return None
 
 client = get_gspread_client()
@@ -41,10 +44,37 @@ def load_response_sheet_data(sheet_url: str) -> pd.DataFrame:
             worksheet = sh.get_worksheet(0)
             data = worksheet.get_all_records()
             return pd.DataFrame(data)
-    except Exception as e:
+    except Exception:
         pass
     return pd.DataFrame()
 
+@st.cache_data(ttl=600)
+def load_training_summary_data():
+    """Loads PHYSICAL worksheet from SMO_Database via gspread, with optional local Excel fallback."""
+    gspread_err = None
+    if client is not None:
+        try:
+            sh = client.open("SMO_Database")
+            ws = sh.worksheet("PHYSICAL")
+            rows = ws.get_all_values()
+            if rows and len(rows) > 1:
+                df = pd.DataFrame(rows[1:], columns=rows[0])
+                return df, "gspread", None
+            return pd.DataFrame(), "gspread", "Worksheet 'PHYSICAL' has no data rows."
+        except Exception as e:
+            gspread_err = f"{type(e).__name__}: {e}"
+    else:
+        gspread_err = "gspread client is None (check [gcp_service_account] in Streamlit Secrets)."
+
+    excel_file = "SMO_Database (1).xlsx"
+    if os.path.exists(excel_file):
+        try:
+            df = pd.read_excel(excel_file, sheet_name="PHYSICAL", header=0)
+            return df, "excel", gspread_err
+        except Exception as e:
+            return None, None, f"Sheets error: {gspread_err} | Excel error: {type(e).__name__}: {e}"
+
+    return None, None, f"Sheets error: {gspread_err} (Local fallback '{excel_file}' not found in repo)"
 
 # --- MASTER REGISTRY OF PRE/POST TESTS (2026-27) ---
 PRE_POST_TESTS = [
@@ -194,36 +224,7 @@ if main_module == "1. Training Summary":
     st.title("📊 Training Summary & Physical Progress Dashboard")
     st.markdown("Comprehensive District Training Center (DTC) physical targets, monthly calendar execution, and achievement tracking.")
 
-    import os
-
-@st.cache_data(ttl=600)
-def load_training_summary_data():
-    gspread_err = st.session_state.get("gspread_init_error")
-    if client is not None:
-        try:
-            sh = client.open("SMO_Database")
-            ws = sh.worksheet("PHYSICAL")
-            rows = ws.get_all_values()
-            if rows and len(rows) > 1:
-                df = pd.DataFrame(rows[1:], columns=rows[0])
-                return df, "gspread", None
-            return pd.DataFrame(), "gspread", "Worksheet 'PHYSICAL' has no data rows."
-        except Exception as e:
-            gspread_err = f"{type(e).__name__}: {e}"
-    elif not gspread_err:
-        gspread_err = "gspread client is None."
-
-    excel_file = "SMO_Database (1).xlsx"
-    if os.path.exists(excel_file):
-        try:
-            df = pd.read_excel(excel_file, sheet_name="PHYSICAL", header=0)
-            return df, "excel", gspread_err
-        except Exception as e:
-            return None, None, f"Sheets error: {gspread_err} | Excel error: {type(e).__name__}: {e}"
-
-    return None, None, f"Sheets error: {gspread_err} (Fallback '{excel_file}' not found in repo)"
-
-    summary_df, summary_source_type = load_training_summary_data()
+    summary_df, summary_source_type, summary_err = load_training_summary_data()
 
     if summary_df is not None and not summary_df.empty:
         summary_df = summary_df.dropna(subset=['Particular'])
@@ -269,7 +270,7 @@ def load_training_summary_data():
 
         st.markdown("### 📈 Monthly Training Execution Timeline")
         month_cols = [c for c in filtered_summary.columns if any(str(m) in str(c) for m in ['2025', '2026', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar']) and c not in [target_col, 'TOTAL', 'PENDING']]
-        
+
         if len(month_cols) >= 12:
             month_cols = month_cols[:12]
             monthly_totals = filtered_summary[month_cols].sum().reset_index()
@@ -300,13 +301,14 @@ def load_training_summary_data():
         )
     else:
         st.warning("⚠️ Training summary data not found in worksheet `PHYSICAL` of `SMO_Database`.")
+        if summary_err:
+            st.error(f"Connection Details: {summary_err}")
 
 
 # ==========================================
 # --- MODULE 2: CURRENT YEAR DATA (26-27) ---
 # ==========================================
 elif main_module == "2. Current Year Data (26-27)":
-    st.title("📅 Current Year Data (2026-27)")
     
     sub_tab = st.selectbox(
         "Select Section", 
