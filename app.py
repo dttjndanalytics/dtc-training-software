@@ -79,6 +79,18 @@ def load_training_summary_data():
             return None, None, f"Sheets error: {gspread_err} | Excel error: {type(e).__name__}: {e}"
 
     return None, None, f"Sheets error: {gspread_err} (Local fallback '{excel_file}' not found in repo)"
+@st.cache_data(ttl=600)
+def load_knowledge_bank_data() -> pd.DataFrame:
+    """Loads KNOWLEDGE_BANK worksheet rows from SMO_Database via gspread."""
+    if client is None:
+        return pd.DataFrame()
+    sh = client.open("SMO_Database")
+    ws = sh.worksheet("KNOWLEDGE_BANK")
+    rows = ws.get_all_values()
+    if not rows or len(rows) < 2:
+        return pd.DataFrame()
+    headers = [str(h).strip() for h in rows[0]]
+    return pd.DataFrame(rows[1:], columns=headers)
 
 # --- MASTER REGISTRY OF PRE/POST TESTS (2026-27) ---
 PRE_POST_TESTS = [
