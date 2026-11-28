@@ -24,15 +24,19 @@ SCOPES = [
 @st.cache_resource
 def get_gspread_client():
     """Initializes and returns authenticated gspread client using Streamlit secrets."""
-    if "gcp_service_account" not in st.secrets:
-        return None
     try:
+        if "gcp_service_account" not in st.secrets:
+            st.error(f"Secrets keys found: {list(st.secrets.keys())} — '[gcp_service_account]' is missing!")
+            return None
         creds_dict = dict(st.secrets["gcp_service_account"])
+        # Fix escaped \n if pasted as a single-line string in Secrets
+        if "private_key" in creds_dict and "\\n" in creds_dict["private_key"]:
+            creds_dict["private_key"] = creds_dict["private_key"].replace("\\n", "\n")
         creds = Credentials.from_service_account_info(creds_dict, scopes=SCOPES)
         return gspread.authorize(creds)
-    except Exception:
+    except Exception as e:
+        st.error(f"get_gspread_client() failed: {type(e).__name__}: {e}")
         return None
-
 client = get_gspread_client()
 
 @st.cache_data(ttl=600)
