@@ -194,28 +194,34 @@ if main_module == "1. Training Summary":
     st.title("📊 Training Summary & Physical Progress Dashboard")
     st.markdown("Comprehensive District Training Center (DTC) physical targets, monthly calendar execution, and achievement tracking.")
 
-    @st.cache_data(ttl=600)
-    def load_training_summary_data():
+    import os
+
+@st.cache_data(ttl=600)
+def load_training_summary_data():
+    gspread_err = st.session_state.get("gspread_init_error")
+    if client is not None:
         try:
-            if client:
-                sh = client.open("SMO_Database")
-                ws = sh.worksheet("PHYSICAL")
-                raw_data = ws.get_all_values()
-                headers = raw_data[0]
-                data_rows = raw_data[1:]
-                summary_df = pd.DataFrame(data_rows, columns=headers)
-                return summary_df, "gspread"
-        except Exception:
-            pass
-        
-        try:
-            excel_path = "SMO_Database (1).xlsx"
-            xls = pd.ExcelFile(excel_path)
-            summary_df = pd.read_excel(xls, sheet_name="PHYSICAL", header=0)
-            return summary_df, "excel"
+            sh = client.open("SMO_Database")
+            ws = sh.worksheet("PHYSICAL")
+            rows = ws.get_all_values()
+            if rows and len(rows) > 1:
+                df = pd.DataFrame(rows[1:], columns=rows[0])
+                return df, "gspread", None
+            return pd.DataFrame(), "gspread", "Worksheet 'PHYSICAL' has no data rows."
         except Exception as e:
-            st.error(f"Could not load Training Summary data source: {e}")
-            return None, None
+            gspread_err = f"{type(e).__name__}: {e}"
+    elif not gspread_err:
+        gspread_err = "gspread client is None."
+
+    excel_file = "SMO_Database (1).xlsx"
+    if os.path.exists(excel_file):
+        try:
+            df = pd.read_excel(excel_file, sheet_name="PHYSICAL", header=0)
+            return df, "excel", gspread_err
+        except Exception as e:
+            return None, None, f"Sheets error: {gspread_err} | Excel error: {type(e).__name__}: {e}"
+
+    return None, None, f"Sheets error: {gspread_err} (Fallback '{excel_file}' not found in repo)"
 
     summary_df, summary_source_type = load_training_summary_data()
 
