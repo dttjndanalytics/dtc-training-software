@@ -226,9 +226,9 @@ main_module = st.sidebar.selectbox(
         "2. Current Year Data (26-27)", 
         "3. Training Database", 
         "4. Training Knowledge Bank", 
-        "5. About Us",
+        "5. Admin Knowledge Bank",
         "6. Interactive Mock Exams",
-        "7. Admin Knowledge Bank"
+        "7. About Us"
     ]
 )
 
@@ -1044,28 +1044,12 @@ elif main_module == "4. Training Knowledge Bank":
                     )
 
 # ==========================================
-# --- MODULE 5: ABOUT US ---
-# ==========================================
-elif main_module == "5. About Us":
-    st.title("ℹ️ About District Training Center")
-    col1, col2 = st.columns(2)
-    with col1:
-        st.subheader("🎯 Vision & Mission")
-        st.write("To empower healthcare professionals through world-class training, rigorous evaluation, and continuous capacity building.")
-        st.subheader("🏆 Success Milestones")
-        st.write("Tracking our achievements and impact across healthcare training programs.")
-    with col2:
-        st.subheader("🏢 DTT Profile")
-        st.write("District Training Team Profile and administrative structure.")
-        st.subheader("📞 Contact Info")
-        st.write("Get in touch with the DTT administration and training coordinators.")
-# ==========================================
-# --- MODULE 6: INTERACTIVE MOCK EXAMS ---
+# --- MODULE 5: INTERACTIVE MOCK EXAMS ---
 # ==========================================
 elif main_module == "6. Interactive Mock Exams":
     render_mock_exams_module()
 # ==========================================
-# --- MODULE 7: ADMIN KNOWLEDGE BANK ---
+# --- MODULE 6: ADMIN KNOWLEDGE BANK ---
 # ==========================================
 elif main_module == "7. Admin Knowledge Bank":
     st.title("📂 Admin Knowledge Bank (Government Resolutions)")
@@ -1187,3 +1171,19 @@ elif main_module == "7. Admin Knowledge Bank":
                     st.divider()
         else:
             st.info("No matching Leave GRs found.")
+# ==========================================
+# --- MODULE 7: ABOUT US ---
+# ==========================================
+elif main_module == "5. About Us":
+    st.title("ℹ️ About District Training Center")
+    col1, col2 = st.columns(2)
+    with col1:
+        st.subheader("🎯 Vision & Mission")
+        st.write("To empower healthcare professionals through world-class training, rigorous evaluation, and continuous capacity building.")
+        st.subheader("🏆 Success Milestones")
+        st.write("Tracking our achievements and impact across healthcare training programs.")
+    with col2:
+        st.subheader("🏢 DTT Profile")
+        st.write("District Training Team Profile and administrative structure.")
+        st.subheader("📞 Contact Info")
+        st.write("Get in touch with the DTT administration and training coordinators.")
