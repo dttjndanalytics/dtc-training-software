@@ -97,8 +97,13 @@ PRE_POST_TESTS = [
     {
         "sr_no": 1,
         "name": "બાયો મેડિકલ વેસ્ટ મેનેજમેન્ટ તાલીમ પ્રશ્નોત્તરી (Biomedical Waste Management)",
-        "form_url": "https://docs.google.com/forms/d/e/1FAIpQLScRzh5GyoFQCEg3e_qfyyRECR3o-fLzQ5ND-A6pEGs1_wuN9w/viewform",
-        "sheet_url": "https://docs.google.com/spreadsheets/d/1D5pWTNRPunYf7mLyPSnl9gmsPNUxEHoFNlcGeu7l4UA/edit?gid=576032928#gid=576032928"
+        "form_url": "https://docs.google.com/forms/d/1K
+N-85l3jcWMi8EcwkvgoS3bY3Umo68fXCfzF-
+L8anc/edit",
+        "sheet_url": "https://docs.google.com/spreadsheets/d/1JxOh
+LNUAW7ERqE5GyuI352BgMQp-
+ArtZkyy_h09G8HY/edit?resourcekey=&gid=
+280181341#gid=280181341"
     },
     {
         "sr_no": 2,
