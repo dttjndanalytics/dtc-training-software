@@ -410,9 +410,26 @@ elif main_module == "2. Current Year Data (26-27)":
                 else:
                     st.warning("Could not automatically parse score columns or the response sheet is currently empty. Please verify sheet headers or check sharing permissions.")
                     
-    elif view_mode == "📝 Fill Feedback Form":
-            FORM_URL = "https://docs.google.com/forms/d/1Fn9rKeUc_hbN7J9J04hd_Nu3LxXrqghqLedyHXtPxsY/edit"  
-            st.components.v1.iframe(FORM_URL, height=700, scrolling=True)
+    elif sub_tab == "Feedback 26-27":
+        st.subheader("⭐ Feedback Records & Google Form Hub")
+        st.markdown("Access the live Google Form to collect participant feedback for training sessions.")
+        
+        feedback_form_url = "https://google.com"
+        
+        with st.container():
+            col1, col2 = st.columns([3, 1])
+            with col1:
+                st.markdown("**1. તાલીમ સર્વેક્ષણ ફોર્મ (Training Feedback Form)**")
+            with col2:
+                st.markdown(f"[📝 Open Form]({feedback_form_url})", unsafe_allow_html=True)
+            
+            with st.expander("📌 Embed / Preview Feedback Form", expanded=True):
+                embed_url = f"{feedback_form_url}?embedded=true"
+                st.markdown(
+                    f'<iframe src="{embed_url}" width="100%" height="650px" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>',
+                    unsafe_allow_html=True
+                )
+            st.divider()
     elif sub_tab == "Field Evaluation":
         st.subheader("🔍 Field Evaluation Reports")
         st.info("Review post-training field observation and mentoring reports.")
