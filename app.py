@@ -411,7 +411,8 @@ elif main_module == "2. Current Year Data (26-27)":
                     st.warning("Could not automatically parse score columns or the response sheet is currently empty. Please verify sheet headers or check sharing permissions.")
                     
     elif view_mode == "📝 Fill Feedback Form":
-            FORM_URL = "https://docs.google.com/forms/d/1Fn9rKeUc_hbN7J9J04hd_Nu3LxXrqghqLedyHXtPxsY/edit"
+            FORM_URL = "https://docs.google.com/forms/d/1Fn9rKeUc_hbN7J9J04hd_Nu3LxXrqghqLedyHXtPxsY/edit"  
+            st.components.v1.iframe(FORM_URL, height=700, scrolling=True)
     elif sub_tab == "Field Evaluation":
         st.subheader("🔍 Field Evaluation Reports")
         st.info("Review post-training field observation and mentoring reports.")
