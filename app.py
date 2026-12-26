@@ -412,16 +412,19 @@ elif main_module == "2. Current Year Data (26-27)":
                     
     elif sub_tab == "Feedback 26-27":
         st.subheader("⭐ Feedback Records & Google Form Hub")
-        st.markdown("Access the live Google Form to collect participant feedback for training sessions.")
+        st.markdown("Access the live Google Form to collect feedback or view the real-time response sheet for training sessions.")
         
-        feedback_form_url = "https://docs.google.com/forms/d/1Fn9rKeUc_hbN7J9J04hd_Nu3LxXrqghqLedyHXtPxsY/edit"
+        feedback_form_url = "https://google.com"
+        feedback_sheet_url = "https://docs.google.com/spreadsheets/d/1S8kfKUgIIuhSKU8i9d6zvinbAfQR4hSjRQG973Mgdwk/edit?resourcekey=&gid=87471536#gid=87471536"
         
         with st.container():
-            col1, col2 = st.columns([3, 1])
+            col1, col2, col3 = st.columns([3, 1, 1])
             with col1:
                 st.markdown("**1. તાલીમ સર્વેક્ષણ ફોર્મ (Training Feedback Form)**")
             with col2:
                 st.markdown(f"[📝 Open Form]({feedback_form_url})", unsafe_allow_html=True)
+            with col3:
+                st.markdown(f"[📊 Response Sheet]({feedback_sheet_url})", unsafe_allow_html=True)
             
             with st.expander("📌 Embed / Preview Feedback Form", expanded=True):
                 embed_url = f"{feedback_form_url}?embedded=true"
