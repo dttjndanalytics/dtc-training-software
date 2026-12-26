@@ -414,7 +414,7 @@ elif main_module == "2. Current Year Data (26-27)":
         st.subheader("⭐ Feedback Records & Google Form Hub")
         st.markdown("Access the live Google Form to collect participant feedback for training sessions.")
         
-        feedback_form_url = "https://google.com"
+        feedback_form_url = "https://docs.google.com/forms/d/1Fn9rKeUc_hbN7J9J04hd_Nu3LxXrqghqLedyHXtPxsY/edit"
         
         with st.container():
             col1, col2 = st.columns([3, 1])
