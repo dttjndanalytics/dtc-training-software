@@ -410,9 +410,10 @@ elif main_module == "2. Current Year Data (26-27)":
                 else:
                     st.warning("Could not automatically parse score columns or the response sheet is currently empty. Please verify sheet headers or check sharing permissions.")
                     
-    elif sub_tab == "Feedback 26-27":
-        st.subheader("⭐ Feedback Analysis")
-        st.info("Analyze trainee satisfaction ratings, trainer effectiveness, and logistical feedback.")
+    elif view_mode == "📝 Fill Feedback Form":
+        # Replace with your Google Form 'Embed HTML' src link (ends with ?embedded=true)
+        FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScdpQ4N1zCEYT7zoosm9ew9vCMB0XAyjHj97Sgk_3MoE04Vag/viewform?usp=publish-editor"
+        st.components.v1.iframe(FORM_URL, height=700, scrolling=True)
     elif sub_tab == "Field Evaluation":
         st.subheader("🔍 Field Evaluation Reports")
         st.info("Review post-training field observation and mentoring reports.")
